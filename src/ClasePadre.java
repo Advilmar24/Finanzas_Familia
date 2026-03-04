@@ -1,10 +1,10 @@
 public abstract class ClasePadre {
-    private double nombre;
-    private double numeroCuenta;
-    private double totalCuenta;
-    private double deudas;
+    protected String nombre;
+    protected String numeroCuenta;
+    protected Double totalCuenta;
+    protected Double deudas;
 
-    public ClasePadre(double nombre, double numeroCuenta, double totalCuenta, double deudas){
+    public ClasePadre(String nombre, String numeroCuenta, Double totalCuenta, Double deudas){
         this.nombre = nombre;
         this.numeroCuenta = numeroCuenta;
         this.totalCuenta = totalCuenta;
@@ -13,7 +13,7 @@ public abstract class ClasePadre {
 
     public abstract Double sumarIngreso(Double valor);
     public abstract Double reducirPagar(Double valor);
-    public abstract Double restarSacar(Double valor);
+    public abstract Double restarRetirar(Double valor);
 
     public Double consultarSaldo(){
         return totalCuenta;

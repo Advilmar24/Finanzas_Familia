@@ -19,5 +19,13 @@ public abstract class ClasePadre {
         return totalCuenta;
     }
 
+    public void recibirDinero(Double monto){
+        totalCuenta += monto;
+    }
+
+    public Double consultarDeudas(Double consulta){
+        return deudas;
+    }
+
 
 }

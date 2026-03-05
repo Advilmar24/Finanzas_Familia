@@ -5,7 +5,8 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         int menu;
 
-        ClasePadre transaccion = new Mama("pedro", "125613", 0.0 , 3000.0);
+        ClasePadre transaccion = new Mama("pedro", "125613", 50000.0 , 3000.0);
+        ClasePadre transaccion2 = new Papa("carlos", "1241212", 30000.0, 4000.0  );
 
         do{
 
@@ -16,9 +17,10 @@ public class Main {
             System.out.println("4. Abonar");
             System.out.println("5. Ahorar");
             System.out.println("6. Consultar si tienes ahorros");
-            System.out.println("7. SALIR");
+            System.out.println("7. Prestar dinero");
 
             menu = sc.nextInt();
+
 
             switch (menu) {
                 case 1:
@@ -51,9 +53,80 @@ public class Main {
 
                 case 6:
                     System.out.println("su cuenta de ahorros tiene un saldo por: " + ((Mama)transaccion).consultaAhorros() );
-                    break; 
+                    break;
+                    
+                case 7:
+                    do{
+                        System.out.println("****AQUIEN DESEA PRESTARLE");
+                        System.out.println("1. Mama presta a Papa");
+                        System.out.println("2. Papa presta a Mama");
+                        System.out.println("salir");
+
+                        menu = sc.nextInt();
+                        switch (menu) {
+                            case 1:
+                                do{
+                                    System.out.println("Dedonde quiere prestarle");
+                                    System.out.println("1. ahorros");
+                                    System.out.println("2. Total Cuenta");
+                                    System.out.println("3. Para volver");
+
+                                    menu = sc.nextInt();
+                                    switch (menu) {
+                                        case 1:
+                                            System.out.println("cuanto desea prestar");
+                                            Double monto = sc.nextDouble();
+                                            ((Mama) transaccion).prestarAhorros(transaccion2, monto);
+                                            break;
+
+                                        case 2: 
+                                            System.out.println("¿Cuanto desea prestar?");
+                                            Double monto2 = sc.nextDouble();
+                                            ((Mama)transaccion).prestarTotalCuenta(transaccion2, monto2);
+                                            break;
+                                    
+                                        default:
+                                            System.out.println("---------------------------------");
+                                            break;
+                                    }
+                                }while (menu !=3);
+                                break;
+
+                            case 2:
+                                do{
+                                    System.out.println("Dedonde quiere prestarle");
+                                    System.out.println("1. ahorros");
+                                    System.out.println("2. Total Cuenta");
+                                    System.out.println("3. Para volver");
+
+                                    menu = sc.nextInt();
+                                    switch (menu) {
+                                        case 1:
+                                            System.out.println("cuanto desea prestar");
+                                            Double monto = sc.nextDouble();
+                                            ((Papa) transaccion2).prestarAhorros(transaccion, monto);
+                                            break;
+
+                                        case 2: 
+                                            System.out.println("¿Cuanto desea prestar?");
+                                            Double monto2 = sc.nextDouble();
+                                            ((Papa)transaccion2).prestarTotalCuenta(transaccion, monto2);
+                                            break;
+                                    
+                                        default:
+                                            System.out.println("----------------------------------------");
+                                            break;
+                                    }
+                                }while (menu !=3);
+
+                                break;
+                            
+                        }
+                    }while (menu !=3); {
+                        
+                    }
                 default:
-                    System.out.println("*****OPCION NO VALIDA*******");
+                    System.out.println("-------------------------");
                     break;
             }
                 
@@ -62,7 +135,5 @@ public class Main {
                 
             sc.close();
         }
-
-
     }
 

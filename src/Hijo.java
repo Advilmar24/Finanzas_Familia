@@ -59,5 +59,14 @@ public Double getTotalCuenta(){
         return deudas;
     }
 
+
+    
+
+    @Override
+public void mostrarInfo(){
+    super.mostrarInfo();
+    System.out.println("Ahorros: " + ahorros);
+}
+
 }
 

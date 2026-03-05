@@ -69,7 +69,11 @@ public Double consultarDeudas(Double consulta){
         return deudas;
     }
 
-
+@Override
+public void mostrarInfo(){
+    super.mostrarInfo();
+    System.out.println("Ahorros: " + ahorros);
+}
 
     
 }

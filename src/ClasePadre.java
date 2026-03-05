@@ -27,5 +27,12 @@ public abstract class ClasePadre {
         return deudas;
     }
 
+    public void mostrarInfo(){
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Numero de cuenta: " + numeroCuenta);
+        System.out.println("Total Cuenta: " + totalCuenta);
+        System.out.println("Deudas: " + deudas);
+    }
+
 
 }

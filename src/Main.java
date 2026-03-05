@@ -18,6 +18,7 @@ public class Main {
             System.out.println("5. Ahorar");
             System.out.println("6. Consultar si tienes ahorros");
             System.out.println("7. Prestar dinero");
+            System.out.println("8. Mostrar informacion de Todos");
 
             menu = sc.nextInt();
 
@@ -236,15 +237,30 @@ public class Main {
                                     }
                                 }while (menu !=7);
                                 break;
+
+
+
                             
                         }
-                    }while (menu !=3); {
-                        
-                    }
+                    }while (menu !=7); 
+
+
+                    case 8:
+                        System.out.println("---- Mama ----");
+                        transaccion.mostrarInfo();
+
+                        System.out.println("---- Papa ----");
+                        transaccion2.mostrarInfo();
+
+                        System.out.println("---- Hijo ----");
+                        transaccion3.mostrarInfo();
+                        break;
+
                 default:
                     System.out.println("-------------------------");
                     break;
             }
+
                 
             }while (menu != 8);
             
